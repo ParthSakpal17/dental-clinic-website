@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vikrant Kavitake Dental Clinic admin appointment dashboard.">
+  <meta name="theme-color" content="#1A3A5C">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <title>Admin Dashboard | Vikrant Kavitake Dental Clinic</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header scrolled">
+    <nav class="navbar container" aria-label="Admin navigation">
+      <a class="logo" href="index.html">
+        <span class="logo__icon">VK</span>
+        <span class="logo__text">Appointment Admin</span>
+      </a>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="btn btn--secondary" href="index.html">View Website</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="admin-page">
+    <section class="section">
+      <div class="container">
+        <div class="admin-hero">
+          <div>
+            <p class="eyebrow">Appointment Dashboard</p>
+            <h1>Patient Requests and Status Control</h1>
+            <p>Load appointments, update status, and send quick WhatsApp or email follow-up messages.</p>
+          </div>
+          <button class="btn btn--primary" id="refreshAppointments" type="button">Refresh</button>
+        </div>
+
+        <form class="admin-login" id="adminLogin">
+          <label for="adminKey">Admin Password</label>
+          <div class="admin-login__row">
+            <input id="adminKey" type="password" placeholder="Default: admin123">
+            <button class="btn btn--primary" type="submit">Load Appointments</button>
+          </div>
+          <small>For this learning project, the default password is admin123. Change it with ADMIN_KEY in production.</small>
+        </form>
+
+        <div class="admin-toolbar" aria-label="Appointment filters">
+          <button class="filter-chip active" type="button" data-filter="all">All</button>
+          <button class="filter-chip" type="button" data-filter="new">New</button>
+          <button class="filter-chip" type="button" data-filter="confirmed">Confirmed</button>
+          <button class="filter-chip" type="button" data-filter="completed">Completed</button>
+          <button class="filter-chip" type="button" data-filter="cancelled">Cancelled</button>
+        </div>
+
+        <div class="admin-summary" id="adminSummary" aria-live="polite"></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Contact</th>
+                <th>Appointment</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Actions</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentsTable">
+              <tr>
+                <td colspan="8">Enter admin password and load appointments.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
+
