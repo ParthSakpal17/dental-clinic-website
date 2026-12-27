@@ -1,114 +1,182 @@
-# Vikrant Kavitake Dental Clinic — Website + Booking System
+# Vikrant Kavitake Dental Clinic — Website & Appointment Booking System
 
-A static frontend (`public/`) backed by a small Python API server (`backend/server.py`)
-that stores appointment bookings in SQLite and provides a session-authenticated
-admin dashboard.
+A full-stack dental clinic website with a responsive frontend, Python backend, SQLite database, appointment booking system, and secure admin dashboard.
 
-## Project structure
+**Repository:** [GitHub – dental-clinic-website](https://github.com/ParthSakpal17/dental-clinic-website)
 
-```
-vk-dental-clinic/
+---
+
+## Project Overview
+
+The Vikrant Kavitake Dental Clinic website is designed to provide patients with an accessible way to explore dental services and submit appointment requests online.
+
+The application uses a static frontend served by a lightweight Python backend. Appointment information is stored in an SQLite database and managed through a session-authenticated admin dashboard.
+
+## Features
+
+- **Responsive Website:** Pages for clinic information, services, gallery, and contact details.
+- **Online Appointment Booking:** Patients can submit appointment requests through a booking form.
+- **Admin Dashboard:** An authenticated dashboard for managing appointment information.
+- **SQLite Database:** Stores appointment records locally.
+- **Security:** Password hashing, session-based authentication, CSRF protection, and rate limiting.
+- **Input Validation:** Server-side validation for appointment details.
+- **Spam Protection:** Honeypot field and duplicate-booking checks.
+- **Email Integration:** Optional email functionality through SMTP configuration.
+- **WhatsApp Links:** Appointment confirmation links.
+
+## Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Appointment Booking
+![Appointment](screenshots/appointment.png)
+
+### Services
+![Services](screenshots/service.png)
+
+### Additional Screenshots
+
+| Clinic Information | Location |
+|---|---|
+| ![Information](screenshots/info.png) | ![Location](screenshots/location.png) |
+
+| Light Mode | Diagnostics |
+|---|---|
+| ![Light Mode](screenshots/lightmode_toggle.png) | ![Diagnostics](screenshots/diagnostics.png) |
+
+## Tech Stack
+
+| Area | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python 3 |
+| Database | SQLite |
+| Server | Python `http.server` |
+| Security | PBKDF2-HMAC-SHA256, session authentication, CSRF protection |
+| Version Control | Git and GitHub |
+
+**Dependencies:** Python 3.9 or later. No external Python packages are required for the core application.
+
+## Project Structure
+
+```text
+dental-clinic-website/
+│
 ├── backend/
-│   ├── server.py         # API + static file server (Python 3, stdlib only)
-│   ├── schema.sql         # Reference schema (created automatically on first run)
-│   ├── .env.example       # Copy to .env and fill in real values
-│   ├── smilecare.db        (created automatically — not in git)
-│   └── dental_clinic.log   (created automatically — not in git)
-├── public/                 # Everything the browser is allowed to see
-│   ├── index.html, about.html, services.html, ...
-│   ├── css/style.css
-│   └── js/main.js, appointment.js, admin.js
+│   ├── server.py
+│   ├── schema.sql
+│   └── .env.example
+│
+├── public/
+│   ├── index.html
+│   ├── about.html
+│   ├── services.html
+│   ├── appointment.html
+│   ├── admin.html
+│   ├── contact.html
+│   ├── css/
+│   └── js/
+│
+├── screenshots/
+├── docs/
+├── assets/
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-**Why the split matters:** `backend/server.py` only ever serves files from
-`public/`. It never serves `backend/` itself. This is intentional and
-important — an earlier version of this server pointed its file-serving root
-at the whole project folder, which meant the SQLite database (full patient
-list) and the server source code were downloadable by anyone who guessed
-the URL, no login required. Keep the two folders separate.
+The backend and public frontend are kept separate. The server is configured to serve files from `public/`, rather than exposing backend files or the SQLite database.
 
-## Requirements
+## Run Locally
 
-- Python 3.9+ (no external packages needed — everything used is in the
-  standard library: `http.server`, `sqlite3`, `hashlib`, `secrets`, `smtplib`)
+### 1. Clone the repository
 
-## Running it locally
+```bash
+git clone https://github.com/ParthSakpal17/dental-clinic-website.git
+cd dental-clinic-website
+```
 
-1. Copy the env template and set a real admin password:
-   ```bash
-   cp backend/.env.example backend/.env
-   # edit backend/.env and set ADMIN_KEY to something strong
-   ```
+### 2. Configure the admin password
 
-2. Since this server reads environment variables directly (it doesn't parse
-   `.env` files itself), export them before starting, for example:
-   ```bash
-   # macOS/Linux
-   export ADMIN_KEY="your-strong-password"
-   python3 backend/server.py
+Open PowerShell in the project directory and set an admin password for your current terminal session:
 
-   # Windows (cmd)
-   set ADMIN_KEY=your-strong-password
-   python backend\server.py
-   ```
-   (If you'd rather have `.env` load automatically, install `python-dotenv`
-   and add two lines at the top of `server.py` — intentionally left out
-   here to keep the project dependency-free.)
+```powershell
+$env:ADMIN_KEY = "your-strong-unique-password"
+```
 
-3. Open the site:
-   - Public site: http://localhost:8000/
-   - Admin dashboard: http://localhost:8000/admin.html (username `admin`,
-     password = whatever you set as `ADMIN_KEY`)
+The `.env.example` files are configuration templates. The server reads environment variables directly and does not automatically load `.env` files.
 
-4. The SQLite database (`backend/smilecare.db`) and log file are created
-   automatically on first run — nothing to set up manually.
+### 3. Start the server
 
-## Security features in this build
+```powershell
+python backend/server.py
+```
 
-- Admin password is never stored or compared in plaintext — it's hashed
-  with PBKDF2-HMAC-SHA256 (260,000 iterations) at startup.
-- Admin sessions are server-side tokens with a 24-hour expiry, not
-  long-lived credentials sent on every request.
-- CSRF tokens are issued and validated against server-held session state
-  (not against another value supplied by the same request — that pattern
-  looks like protection but validates nothing).
-- Login and public booking endpoints are both rate-limited per IP.
-- All appointment fields are validated server-side (name format, exact
-  10-digit Indian mobile format, real email format, service whitelist,
-  no past dates, no Sundays, booking window capped, notes length capped).
-  Client-side validation in `appointment.js` exists only for fast UX —
-  the server never trusts it.
-- A honeypot field blocks the simplest class of bot spam on the booking form.
-- Duplicate-booking guard: the same phone number can't have two pending
-  requests on the same date.
-- All patient data rendered in the admin dashboard is HTML-escaped before
-  being inserted into the page, closing a stored-XSS path that existed in
-  an earlier version of the admin table renderer.
-- Baseline security headers (CSP, X-Frame-Options, X-Content-Type-Options,
-  Referrer-Policy) are set on every response.
+### 4. Open the application
 
-## Known limitations (be aware before a real production launch)
+| Page | Local URL |
+|---|---|
+| Main Website | http://localhost:8000/ |
+| Appointment Booking | http://localhost:8000/appointment.html |
+| Admin Dashboard | http://localhost:8000/admin.html |
 
-- Session and rate-limit state is kept in memory — it resets if the server
-  restarts, and this simple approach won't work correctly if you ever run
-  more than one server process behind a load balancer. Fine for a single
-  small-clinic deployment; would need Redis or a database-backed session
-  store to scale further.
-- No HTTPS is configured here — this server should sit behind a reverse
-  proxy (Nginx, Caddy, or a platform like Render/Railway) that terminates
-  TLS. Never expose ADMIN_KEY or patient data over plain HTTP in production.
-- Email sending is optional and only activates if all `SMTP_*` variables
-  are set; WhatsApp confirmation links work regardless.
-- This is a single-admin system — there's no user management, roles, or
-  multi-staff accounts.
+**Admin login:**
+- Username: `admin`
+- Password: The value configured in `ADMIN_KEY`
 
-## Deploying
+The SQLite database and log file are created automatically when the application starts.
 
-Any host that can run a long-lived Python process works (a small VPS,
-Render, Railway, Fly.io, etc.). Set `ADMIN_KEY` (and optionally the SMTP
-variables) as environment variables in your hosting platform's dashboard
-rather than committing a `.env` file. Put a reverse proxy in front for
-HTTPS, and back up `backend/smilecare.db` regularly since it holds patient
-data.
+## Security Implementation
+
+Security measures implemented in the application include:
+
+- PBKDF2-HMAC-SHA256 password hashing with 260,000 iterations.
+- Server-side session tokens with a 24-hour expiry.
+- CSRF token generation and validation.
+- IP-based rate limiting for login and booking endpoints.
+- Server-side validation of appointment information.
+- Duplicate pending appointment checks.
+- HTML escaping to reduce stored XSS risks.
+- Security headers including CSP and X-Frame-Options.
+- Separation of public frontend files and private backend files.
+
+## Current Limitations
+
+This project is a functional development build, not a fully production-hardened healthcare platform.
+
+- Session and rate-limit data are stored in memory and reset when the server restarts.
+- HTTPS must be configured through a reverse proxy or hosting platform.
+- The application currently supports a single administrator.
+- Production deployment requires secure database backups and appropriate protection of patient information.
+
+Do not use real patient data in an unsecured deployment.
+
+## Deployment
+
+The frontend and Python backend have different hosting requirements.
+
+- **Frontend:** Can be hosted on a static hosting platform.
+- **Backend:** Requires a platform capable of running a persistent Python process.
+- **Database:** Requires persistent storage and regular backups.
+- **HTTPS:** Must be enabled before handling real user information.
+
+GitHub Pages can host the static frontend, but it cannot execute the Python backend. A full-stack deployment therefore requires a suitable backend hosting service.
+
+## Learning Outcomes
+
+Through this project, I gained practical experience with:
+
+- Building multi-page websites using HTML, CSS, and JavaScript.
+- Connecting a frontend to a Python backend.
+- Working with SQLite database operations.
+- Implementing appointment submission and admin authentication.
+- Understanding common web application security risks.
+- Organizing and maintaining a project using Git and GitHub.
+
+---
+
+**Developed by Parth Sakpal**  
+B.Sc. Computer Science Student | Aspiring Software Engineer
+
+[GitHub Profile](https://github.com/ParthSakpal17) · [LinkedIn](https://www.linkedin.com/in/parth-sakpal-694125357/)
