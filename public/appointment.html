@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Book a dental appointment at Vikrant Kavitake Dental Clinic, Ratnagiri. Choose your service, date, and preferred follow-up channel.">
+<meta name="theme-color" content="#1A3A5C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>Book Appointment | Vikrant Kavitake Dental Clinic</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="canonical" href="https://www.vikrantkavitakedental.example/appointment.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book Appointment | Vikrant Kavitake Dental Clinic">
+<meta property="og:description" content="Book a dental appointment at Vikrant Kavitake Dental Clinic, Ratnagiri. Choose your service, date, and preferred follow-up channel.">
+<meta property="og:url" content="https://www.vikrantkavitakedental.example/appointment.html">
+<meta property="og:image" content="https://www.vikrantkavitakedental.example/images/og-cover.jpg">
+<meta property="og:site_name" content="Vikrant Kavitake Dental Clinic">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Book Appointment | Vikrant Kavitake Dental Clinic">
+<meta name="twitter:description" content="Book a dental appointment at Vikrant Kavitake Dental Clinic, Ratnagiri. Choose your service, date, and preferred follow-up channel.">
+<meta name="twitter:image" content="https://www.vikrantkavitakedental.example/images/og-cover.jpg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animation.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header is-solid" id="siteHeader">
+  <nav class="navbar container" aria-label="Primary navigation">
+    <a class="logo" href="index.html"><span class="logo__icon">VK</span><span class="logo__text">Vikrant Kavitake</span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="technology.html">Technology</a></li>
+      <li><a href="gallery.html">Gallery &amp; Reviews</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <a class="btn btn--primary btn--sm btn--nav" href="appointment.html">Book Appointment</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Home</a> / Book Appointment</p>
+      <p class="eyebrow">Book a Visit</p>
+      <h1>Schedule an appointment with instant sync.</h1>
+      <p>Submit your preferred date and service. Our clinical coordinators will confirm the booking window promptly.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container hero__grid">
+      <div class="reveal">
+        <div class="glass-panel" style="padding:var(--sp-4); margin-bottom:var(--sp-3);">
+          <strong style="display:block; margin-bottom:6px;">Clinical Consulting Hours</strong>
+          <span style="font-size:14px; color:var(--text-on-dark-muted);">Monday to Saturday: 10:00 AM &ndash; 1:00 PM &amp; 3:00 PM &ndash; 8:00 PM</span>
+        </div>
+        <div style="display:flex; gap:var(--sp-2); flex-wrap:wrap;">
+          <a class="btn btn--secondary" href="tel:+917039848332">Call: +91 7039848332</a>
+          <a class="btn btn--secondary" href="https://maps.app.goo.gl/iimA6TK3bwHwUMLMA" target="_blank" rel="noreferrer">Clinic Directions</a>
+        </div>
+      </div>
+
+      <form class="glass-panel reveal" id="appointmentForm" style="padding:var(--sp-4);" novalidate>
+        <div class="form-success" id="formSuccess" role="status">
+          <div class="form-success__icon-wrap"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          <h3 id="successTitle">Request Received</h3>
+          <p id="successMessage">Successfully logged in our system. Our team will confirm shortly.</p>
+          <a href="#" id="whatsappConfirmBtn" target="_blank" rel="noreferrer">Send Confirmation on WhatsApp</a>
+        </div>
+
+        <small class="error-message" id="formError" style="display:none; margin-bottom:var(--sp-2);"></small>
+
+        <div id="formFields">
+          <!-- Honeypot field: hidden from real visitors via CSS, bots that
+               auto-fill forms tend to fill it anyway and get silently blocked. -->
+          <div style="position:absolute; left:-9999px;" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" required>
+              <small class="error-message" id="errorName"></small>
+            </div>
+            <div class="form-row">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" required>
+              <small class="error-message" id="errorPhone"></small>
+            </div>
+            <div class="form-row">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" required>
+              <small class="error-message" id="errorEmail"></small>
+            </div>
+            <div class="form-row">
+              <label for="date">Preferred Date</label>
+              <input id="date" name="date" type="date" required>
+              <small class="error-message" id="errorDate"></small>
+            </div>
+            <div class="form-row">
+              <label for="time">Preferred Time</label>
+              <input id="time" name="time" type="time">
+              <small class="error-message" id="errorTime"></small>
+            </div>
+            <div class="form-row">
+              <label for="notifyChannel">Notification Channel</label>
+              <select id="notifyChannel" name="notify_channel">
+                <option value="whatsapp">WhatsApp</option>
+                <option value="email">Email</option>
+                <option value="both">WhatsApp &amp; Email</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row form-row--full">
+            <label for="service">Select Service</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a treatment</option>
+              <option value="Teeth Cleaning">Teeth Cleaning</option>
+              <option value="Root Canal">Root Canal</option>
+              <option value="Dental Crowns">Dental Crowns</option>
+              <option value="Tooth Extraction">Tooth Extraction</option>
+              <option value="Teeth Whitening">Teeth Whitening</option>
+              <option value="Family Dental Care">Family Dental Care</option>
+            </select>
+            <small class="error-message" id="errorService"></small>
+          </div>
+
+          <div class="form-row form-row--full">
+            <label for="notes">Clinical Notes (Optional)</label>
+            <textarea id="notes" name="notes"></textarea>
+          </div>
+
+          <button class="btn btn--primary btn--block" id="submitFormBtn" type="submit">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="index.html"><span class="logo__icon">VK</span><span class="logo__text">Vikrant Kavitake</span></a>
+        <p style="margin-top:var(--sp-2);">Premium dental care in Ratnagiri with integrated appointment tracking and complete treatment transparency.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="technology.html">Technology</a>
+        <a href="gallery.html">Gallery &amp; Reviews</a>
+        <a href="appointment.html">Book Appointment</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+917039848332">+91 7039848332</a>
+        <a href="https://wa.me/917039848332" target="_blank" rel="noreferrer">WhatsApp Us</a>
+        <a href="https://maps.app.goo.gl/iimA6TK3bwHwUMLMA" target="_blank" rel="noreferrer">MG Road, Ratnagiri</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 Vikrant Kavitake Dental Clinic. All rights reserved.</p>
+      <div class="logo"><span class="logo__icon">VK</span></div>
+    </div>
+  </div>
+</footer>
+
+<a class="call-btn" href="tel:+917039848332" aria-label="Call clinic desk">Call</a>
+<a class="whatsapp-btn" href="https://wa.me/917039848332" target="_blank" rel="noreferrer" aria-label="Quick WhatsApp help">WA</a>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">Top</button>
+
+<script src="js/main.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/appointment.js"></script>
+</body>
+</html>
