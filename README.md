@@ -1,5 +1,12 @@
 # Vikrant Kavitake Dental Clinic - Website & Appointment Booking System
 
+**🌐 Live Demo:** [Visit Dental Clinic Website](https://dental-clinic-website-p805.onrender.com/)
+
+**💻 GitHub Repository:** [View Source Code](https://github.com/ParthSakpal17/dental-clinic-website)
+
+**🚀 Hosting:** Render (Free Tier)
+
+
 A full-stack dental clinic website with a responsive frontend, Python backend, SQLite database, appointment booking system, and secure admin dashboard.
 
 **Repository:** [GitHub Repository](https://github.com/ParthSakpal17/dental-clinic-website)
