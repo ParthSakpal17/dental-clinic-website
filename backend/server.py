@@ -36,7 +36,11 @@ from urllib.parse import urlparse
 BACKEND_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BACKEND_DIR.parent
 PUBLIC_DIR = PROJECT_ROOT / "public"
-DB_PATH = BACKEND_DIR / "smilecare.db"
+
+DATA_DIR = Path(os.environ.get("DATA_DIR", str(BACKEND_DIR)))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+DB_PATH = DATA_DIR / "smilecare.db"
 LOG_PATH = BACKEND_DIR / "dental_clinic.log"
 
 ADMIN_KEY_RAW = os.environ.get("ADMIN_KEY")
