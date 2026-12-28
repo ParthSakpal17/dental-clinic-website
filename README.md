@@ -1,8 +1,8 @@
-# Vikrant Kavitake Dental Clinic — Website & Appointment Booking System
+# Vikrant Kavitake Dental Clinic - Website & Appointment Booking System
 
 A full-stack dental clinic website with a responsive frontend, Python backend, SQLite database, appointment booking system, and secure admin dashboard.
 
-**Repository:** [GitHub – dental-clinic-website](https://github.com/ParthSakpal17/dental-clinic-website)
+**Repository:** [GitHub Repository](https://github.com/ParthSakpal17/dental-clinic-website)
 
 ---
 
@@ -29,21 +29,17 @@ The application uses a static frontend served by a lightweight Python backend. A
 ### Homepage
 ![Homepage](screenshots/homepage.png)
 
-### Appointment Booking
-![Appointment](screenshots/appointment.png)
+### About the Clinic
+![About](screenshots/about.png)
 
 ### Services
-![Services](screenshots/service.png)
+![Services](screenshots/services.png)
 
-### Additional Screenshots
+### Appointment Booking
+![Appointment Booking](screenshots/appointment.png)
 
-| Clinic Information | Location |
-|---|---|
-| ![Information](screenshots/info.png) | ![Location](screenshots/location.png) |
-
-| Light Mode | Diagnostics |
-|---|---|
-| ![Light Mode](screenshots/lightmode_toggle.png) | ![Diagnostics](screenshots/diagnostics.png) |
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin.png)
 
 ## Tech Stack
 
@@ -58,33 +54,29 @@ The application uses a static frontend served by a lightweight Python backend. A
 
 **Dependencies:** Python 3.9 or later. No external Python packages are required for the core application.
 
-## Project Structure
-
-```text
 dental-clinic-website/
-│
-├── backend/
-│   ├── server.py
-│   ├── schema.sql
-│   └── .env.example
-│
-├── public/
-│   ├── index.html
-│   ├── about.html
-│   ├── services.html
-│   ├── appointment.html
-│   ├── admin.html
-│   ├── contact.html
-│   ├── css/
-│   └── js/
-│
-├── screenshots/
-├── docs/
-├── assets/
-├── .env.example
-├── .gitignore
-└── README.md
-```
+|
+|-- backend/
+|   |-- server.py
+|   |-- schema.sql
+|   |-- .env.example
+|
+|-- public/
+|   |-- index.html
+|   |-- about.html
+|   |-- services.html
+|   |-- appointment.html
+|   |-- admin.html
+|   |-- contact.html
+|   |-- css/
+|   |-- js/
+|
+|-- screenshots/
+|-- docs/
+|-- assets/
+|-- .env.example
+|-- .gitignore
+|-- README.md
 
 The backend and public frontend are kept separate. The server is configured to serve files from `public/`, rather than exposing backend files or the SQLite database.
 
@@ -179,4 +171,4 @@ Through this project, I gained practical experience with:
 **Developed by Parth Sakpal**  
 B.Sc. Computer Science Student | Aspiring Software Engineer
 
-[GitHub Profile](https://github.com/ParthSakpal17) · [LinkedIn](https://www.linkedin.com/in/parth-sakpal-694125357/)
+[GitHub Profile](https://github.com/ParthSakpal17) | [LinkedIn](https://www.linkedin.com/in/parth-sakpal-694125357/)
